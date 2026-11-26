@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Sevillano Domínguez · Desarrollador de software</title>
+<meta name="description" content="Desarrollador de software en Sevilla. Android (Kotlin, Jetpack Compose), backend Node.js/TypeScript y Java, web. 4 apps publicadas en Google Play.">
+<meta property="og:title" content="David Sevillano Domínguez · Desarrollador de software">
+<meta property="og:description" content="Android, backend y web. 4 apps en Google Play, incluido SkinFlip: app + API + web hechas por mí.">
+<meta property="og:image" content="https://davidsevillano.github.io/assets/og-card.jpg">
+<meta property="og:url" content="https://davidsevillano.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/skinflip-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1013; --surface:#15181d; --surface-2:#1b1f26; --line:#262b33;
+  --text:#e9ebee; --muted:#9aa1ab; --faint:#6b727c;
+  --accent:#ff7a3d; --accent-soft:rgba(255,122,61,.12); --ok:#3ddc84;
+  --radius:16px; --maxw:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f7f6f3; --surface:#ffffff; --surface-2:#f1efea; --line:#e3e0d9;
+    --text:#16181c; --muted:#5b616b; --faint:#8a9099; --accent:#e85d1c; --accent-soft:rgba(232,93,28,.10); --ok:#1f9d55; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+nav .brand span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--text)}
+@media (max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:64px 0 44px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--surface)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:22px 0 18px;max-width:980px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:720px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn svg{width:18px;height:18px}
+
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.name{font-size:16px;font-weight:600}
+.name span{color:var(--muted);font-weight:500}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;color:var(--muted);font-size:14.5px}
+h1{margin-top:18px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:44px}
+.stat{background:var(--surface);padding:22px 20px}
+.stat b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:6px;color:var(--text)}
+.stat b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--accent);margin-right:10px;vertical-align:middle}
+.stat span{color:var(--muted);font-size:14px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
+
+/* sections */
+section{padding:44px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.15;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:680px}
+
+/* case study */
+.case{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:28px;align-items:start}
+@media (max-width:900px){.case{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shots img{border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.shots img:nth-child(2){margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.app-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.app-head img{width:56px;height:56px;border-radius:14px}
+.app-head h3{font-size:22px;letter-spacing:-.01em}
+.app-head small{color:var(--muted);font-size:13px}
+.pts{list-style:none;display:grid;gap:12px;margin:18px 0}
+.pts li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:var(--muted);font-size:15px}
+.pts li::before{content:"→";color:var(--accent);font-weight:700}
+.pts b{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:5px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+
+/* architecture */
+.arch{margin-top:28px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.node h4{font-size:15px;margin-bottom:4px}
+.node p{font-size:13px;color:var(--muted)}
+.node .chip{font-size:11.5px}
+.node.core{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.arrow{color:var(--faint);font-size:22px;text-align:center}
+.stack-col{display:grid;gap:10px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+/* grid of apps */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+@media (max-width:900px){.apps{grid-template-columns:1fr}}
+.app{display:flex;flex-direction:column}
+.app .thumb{border-radius:12px;border:1px solid var(--line);aspect-ratio:9/12;object-fit:cover;object-position:top;margin-bottom:16px;background:var(--surface-2)}
+.app p{color:var(--muted);font-size:15px}
+.app .links{margin-top:auto;padding-top:16px}
+
+/* timeline */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:24px}}
+.tl-title{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tl{display:grid}
+.tl .row{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.tl .when{color:var(--faint);font-size:14px}
+.tl h4{font-size:17px}
+.tl p{color:var(--muted);font-size:15px;margin-top:4px}
+@media (max-width:640px){.tl .row{grid-template-columns:1fr;gap:4px}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+@media (max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}}
+.skills h4{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:10px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media (max-width:900px){.how{grid-template-columns:1fr}}
+.how h4{font-size:17px;margin-bottom:6px}
+.how p{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:48px;text-align:center}
+.contact h2{margin-top:0}
+.contact .cta{justify-content:center}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);max-width:100%}
+.mail span{font-size:15px;overflow-wrap:anywhere}
+.btn.copy{padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--text)}
+footer{color:var(--faint);font-size:13px;text-align:center;padding:36px 0 48px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">David Sevillano Domínguez<span>.</span></a>
+  <ul>
+    <li><a href="#skinflip">SkinFlip</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="who">
+    <span class="status"><i></i> Disponible de inmediato</span>
+    <p class="name">David Sevillano Domínguez <span>· Desarrollador de software</span></p>
+  </div>
+  <h1>Construyo apps <em>de principio a fin</em>: Android, backend y web.</h1>
+  <p class="lead">Soy David, desarrollador de software en Sevilla. Tengo <b>4 apps publicadas en Google Play</b> y llevo yo solo <b>SkinFlip</b>: la app Android en Kotlin y Jetpack Compose, su API en Node.js y TypeScript sobre PostgreSQL y Redis, y su web.</p>
+  <div class="cta">
+    <a class="btn primary" href="assets/CV-David-Sevillano-Dominguez.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Descargar CV</a>
+    <a class="btn" href="mailto:dvd.sevillano@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>dvd.sevillano@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/david-sevillano-dominguez" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/DavidSevillano" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <ul class="facts">
+    <li>📍 Sevilla · presencial, híbrido o remoto</li>
+    <li>🗣️ Español nativo · Inglés B2</li>
+    <li>🎓 CFGS DAM · Especialización IA y Big Data (en curso)</li>
+  </ul>
+
+  <div class="stats">
+    <div class="stat"><b>Clean Architecture</b><span>Capas separadas, MVVM e inyección de dependencias con Hilt</span></div>
+    <div class="stat"><b>Tests</b><span>Unitarios con JUnit y Vitest y de UI con Compose testing</span></div>
+    <div class="stat"><b>CI</b><span>GitHub Actions en cada push para compilar y probar</span></div>
+    <div class="stat"><b>Producción</b><span>4 apps en Google Play; SkinFlip con pagos, notificaciones push y 6 idiomas</span></div>
+  </div>
+</div></header>
+
+<section id="skinflip"><div class="wrap">
+  <span class="eyebrow">Caso destacado</span>
+  <h2>SkinFlip: un producto completo, hecho por una persona</h2>
+  <p class="sub">Rastreador de precios de skins de Counter-Strike 2 que compara cuatro marketplaces, avisa cuando un precio cambia y sincroniza el inventario de Steam. Lo diseño, programo, despliego y mantengo yo, en un monorepo.</p>
+
+  <div class="case">
+    <div class="shots">
+      <img src="assets/skinflip-shot1.webp" alt="SkinFlip: búsqueda de skins con filtros" loading="lazy">
+      <img src="assets/skinflip-shot2.webp" alt="SkinFlip: pantalla de la app" loading="lazy">
+    </div>
+    <div class="card">
+      <div class="app-head">
+        <img src="assets/skinflip-icon.webp" alt="">
+        <div><h3>SkinFlip: Precios de Skins</h3><small>Google Play · monorepo full stack</small></div>
+      </div>
+      <ul class="pts">
+        <li><span><b>App Android nativa</b> con Kotlin y Jetpack Compose: Hilt, MVVM, Room, Retrofit, alertas push con FCM, Play Billing e inicio de sesión con Steam.</span></li>
+        <li><span><b>API REST</b> en Node.js y TypeScript con Fastify, PostgreSQL con Prisma, caché en Redis y autenticación JWT.</span></li>
+        <li><span><b>Pipeline programado</b> que integra 4 APIs de marketplaces cada 6 horas y normaliza sus datos.</span></li>
+        <li><span><b>Web estática</b> generada con Kotlin Multiplatform y publicada en Cloudflare Pages.</span></li>
+        <li><span><b>Calidad:</b> CI con GitHub Actions en cada push y desarrollo asistido con Claude Code, revisando cada cambio.</span></li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">Hilt</span><span class="chip">Room</span>
+        <span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Fastify</span><span class="chip">PostgreSQL</span>
+        <span class="chip">Prisma</span><span class="chip">Redis</span><span class="chip">KMP</span><span class="chip">GitHub Actions</span>
+      </div>
+      <div class="links">
+        <a href="https://play.google.com/store/apps/details?id=com.burixer85.cs2skinflip" target="_blank" rel="noopener">Ver en Google Play ↗</a>
+        <a href="https://github.com/DavidSevillano/CS2SkinFlip" target="_blank" rel="noopener">Código en GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch" aria-label="Arquitectura de SkinFlip">
+    <div class="stack-col">
+      <div class="node"><h4>App Android</h4><p>Compose · MVVM · Room · FCM</p></div>
+      <div class="node"><h4>Web</h4><p>Kotlin Multiplatform · Cloudflare Pages</p></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node core"><h4>API REST</h4><p>Node.js · TypeScript · Fastify · JWT</p>
+      <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span></div></div>
+    <div class="arrow">←</div>
+    <div class="node"><h4>Pipeline cada 6 h</h4><p>4 APIs de marketplaces → precios normalizados</p></div>
+  </div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <span class="eyebrow">Más apps publicadas</span>
+  <h2>Proyectos que la gente usa</h2>
+  <p class="sub">Todas nativas en Kotlin con Jetpack Compose, siguiendo Clean Architecture y MVVM, y publicadas y mantenidas en Google Play.</p>
+  <div class="apps">
+    <article class="card app">
+      <img class="thumb" src="assets/aipedia-shot1.webp" alt="AIpedia" loading="lazy">
+      <div class="app-head"><img src="assets/aipedia-icon.webp" alt=""><div><h3>AIpedia</h3><small>Google Play · Kotlin · Compose</small></div></div>
+      <p>Directorio y comparador de herramientas de IA con valoraciones y reseñas de la comunidad, en español e inglés.</p>
+      <ul class="pts">
+        <li><span><b>Offline-first:</b> Room como caché local, la app funciona sin conexión.</span></li>
+        <li><span><b>Backend como servicio:</b> Supabase con Auth (Google Sign-In), PostgREST y seguridad por filas (RLS).</span></li>
+        <li><span><b>Arquitectura:</b> Clean Architecture + MVVM, Hilt y StateFlow.</span></li>
+      </ul>
+      <div class="chips"><span class="chip">Supabase</span><span class="chip">PostgREST</span><span class="chip">Room</span><span class="chip">Hilt</span></div>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.burixer85.aipedia" target="_blank" rel="noopener">Google Play ↗</a><a href="https://github.com/DavidSevillano/AIpedia" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+    <article class="card app">
+      <img class="thumb" src="assets/piscinamap-shot1.webp" alt="PiscinaMap" loading="lazy">
+      <div class="app-head"><img src="assets/piscinamap-icon.webp" alt=""><div><h3>PiscinaMap</h3><small>Google Play</small></div></div>
+      <p>Encuentra piscinas cerca de ti en el mapa, con horarios, fotos y reseñas, y guarda tus favoritas.</p>
+      <ul class="pts">
+        <li><span><b>Mapas y lugares:</b> Google Maps SDK y Places API con Retrofit.</span></li>
+        <li><span><b>Testing:</b> tests unitarios con JUnit y de interfaz con Compose UI tests.</span></li>
+        <li><span><b>Arquitectura:</b> Clean Architecture + MVVM, Hilt, navegación type-safe y AdMob.</span></li>
+      </ul>
+      <div class="chips"><span class="chip">Maps SDK</span><span class="chip">Places API</span><span class="chip">Coil</span><span class="chip">JUnit</span></div>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.burixer85.piscinamap" target="_blank" rel="noopener">Google Play ↗</a><a href="https://github.com/DavidSevillano/PiscinaMap" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+    <article class="card app">
+      <img class="thumb" src="assets/carrynotes-shot1.webp" alt="CarryNotes" loading="lazy">
+      <div class="app-head"><img src="assets/carrynotes-icon.webp" alt=""><div><h3>CarryNotes</h3><small>Google Play</small></div></div>
+      <p>Notas rápidas y por categorías con un sistema de logros que motiva a mantenerse organizado. En español e inglés.</p>
+      <ul class="pts">
+        <li><span><b>Gamificación:</b> sistema de logros que se desbloquean al usar la app.</span></li>
+        <li><span><b>Navegación moderna:</b> Navigation 3 type-safe, sin errores de ruta en tiempo de ejecución.</span></li>
+        <li><span><b>Datos locales:</b> Room y Coroutines sobre MVVM, 100% Compose.</span></li>
+      </ul>
+      <div class="chips"><span class="chip">Room</span><span class="chip">Coroutines</span><span class="chip">Navigation 3</span><span class="chip">MVVM</span></div>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.burixer.carrynotes" target="_blank" rel="noopener">Google Play ↗</a><a href="https://github.com/DavidSevillano/CarryNotes" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="experiencia"><div class="wrap">
+  <span class="eyebrow">Trayectoria</span>
+  <h2>Experiencia y formación</h2>
+  <div class="two">
+    <div>
+      <h3 class="tl-title">Experiencia</h3>
+      <div class="tl">
+        <div class="row"><div class="when">2025 – actualidad</div><div><h4>Desarrollador independiente · Proyectos propios</h4><p>SkinFlip, AIpedia, PiscinaMap y CarryNotes, publicadas en Google Play. En SkinFlip, producto completo: app Android, API en Node.js/TypeScript y web, con CI.</p></div></div>
+        <div class="row"><div class="when">mar – jun 2025</div><div><h4>Desarrollador Android (prácticas) · Numier TPV</h4><p>Apps Android en producción con Kotlin y Jetpack Compose, Clean Architecture y MVVM; integración de APIs REST y endpoints PHP; code reviews en un equipo Scrum.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="tl-title">Formación</h3>
+      <div class="tl">
+        <div class="row"><div class="when">2026 – 2027</div><div><h4>Curso de Especialización en IA y Big Data</h4><p>IES Zaidín Vergeles · en curso, compatible con jornada completa.</p></div></div>
+        <div class="row"><div class="when">2023 – 2025</div><div><h4>CFGS Desarrollo de Aplicaciones Multiplataforma</h4><p>Salesianos San Pedro, Sevilla.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <span class="eyebrow">Stack</span>
+  <h2>Con qué trabajo</h2>
+  <div class="skills">
+    <div class="card"><h4>Android</h4><div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Coroutines/Flow</span><span class="chip">Hilt</span><span class="chip">Room</span><span class="chip">Retrofit</span><span class="chip">Material 3</span></div></div>
+    <div class="card"><h4>Backend</h4><div class="chips"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Fastify</span><span class="chip">Java</span><span class="chip">APIs REST</span><span class="chip">JWT</span></div></div>
+    <div class="card"><h4>Datos y web</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Prisma</span><span class="chip">Redis</span><span class="chip">Supabase</span><span class="chip">Angular</span><span class="chip">Vue</span><span class="chip">KMP</span></div></div>
+    <div class="card"><h4>Calidad y herramientas</h4><div class="chips"><span class="chip">JUnit</span><span class="chip">Compose UI tests</span><span class="chip">Vitest</span><span class="chip">GitHub Actions</span><span class="chip">Git</span><span class="chip">Claude Code</span></div></div>
+  </div>
+
+  <div class="how">
+    <div class="card"><h4>Arquitectura limpia</h4><p>Clean Architecture, MVVM y SOLID, para que el código se pueda probar y cambiar sin miedo.</p></div>
+    <div class="card"><h4>Terminar y publicar</h4><p>No me quedo en el tutorial: mis proyectos están en producción, con usuarios y mantenimiento.</p></div>
+    <div class="card"><h4>IA con criterio</h4><p>Claude Code es mi asistente de programación a diario; entiendo y reviso cada cambio antes de integrarlo.</p></div>
+  </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <div class="contact">
+    <span class="eyebrow">Contacto</span>
+    <h2>¿Hablamos?</h2>
+    <p class="sub" style="margin:0 auto">Busco un puesto como desarrollador Android, backend o full stack, en remoto o en Sevilla. Disponibilidad inmediata.</p>
+    <div class="mail">
+      <span class="mono" id="mail">dvd.sevillano@gmail.com</span>
+      <button class="btn copy" type="button" id="copy" aria-live="polite">Copiar</button>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:dvd.sevillano@gmail.com">Escríbeme</a>
+      <a class="btn" href="https://www.linkedin.com/in/david-sevillano-dominguez" target="_blank" rel="noopener">Escribir por LinkedIn</a>
+      <a class="btn" href="tel:+34672267707">+34 672 26 77 07</a>
+      <a class="btn" href="assets/CV-David-Sevillano-Dominguez.pdf" download>Descargar CV</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="y">2026</span> David Sevillano Domínguez · Sevilla</footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget, t=document.getElementById('mail').textContent;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='¡Copiado!'; setTimeout(()=>b.textContent='Copiar',1800);
+});
+</script>
+</body>
+</html>
